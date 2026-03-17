@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Alert System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+    <div class="app-container">
+      <header class="header">
+        <div class="logo-wrapper">
+          <i data-lucide="shield-alert" class="logo-icon"></i>
+        </div>
+        <div class="header-text">
+          <h1>Emergency Alert</h1>
+          <p>Rapid Response System</p>
+        </div>
+      </header>
+
+      <main class="alert-card glass-panel">
+        <form id="alert-form" class="alert-form">
+          <div class="form-group type-selector">
+            <label>Select Emergency Type <span class="required">*</span></label>
+            <div class="radio-group">
+              <input type="radio" id="type-critical" name="emergencyType" value="critical" required>
+              <label for="type-critical" class="radio-card critical">
+                <i data-lucide="activity"></i>
+                <span>Critical Medical</span>
+              </label>
+
+              <input type="radio" id="type-fire" name="emergencyType" value="fire">
+              <label for="type-fire" class="radio-card fire">
+                <i data-lucide="flame"></i>
+                <span>Fire Emergency</span>
+              </label>
+
+              <input type="radio" id="type-staff" name="emergencyType" value="staff">
+              <label for="type-staff" class="radio-card staff">
+                <i data-lucide="users"></i>
+                <span>Staff Assistance</span>
+              </label>
+
+              <input type="radio" id="type-security" name="emergencyType" value="security">
+              <label for="type-security" class="radio-card security">
+                <i data-lucide="shield-alert"></i>
+                <span>Security Threat</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="input-wrapper">
+              <label for="roomNumber">Room / Location <span class="required">*</span></label>
+              <div class="input-icon-wrapper">
+                <i data-lucide="map-pin"></i>
+                <input type="text" id="roomNumber" name="roomNumber" placeholder="e.g. Bed 4, Hallway B" required autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="input-wrapper">
+              <label for="description">Additional Details <span class="optional">(Optional)</span></label>
+              <div class="input-icon-wrapper textarea-wrapper">
+                <i data-lucide="align-left"></i>
+                <textarea id="description" name="description" placeholder="Describe the situation briefly..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group row">
+             <button type="button" id="location-btn" class="secondary-btn" style="width: 100%; justify-content: center; margin-top: 0;">
+               <i data-lucide="map-pin"></i>
+               <span id="location-text">Attach Precise Location</span>
+             </button>
+             <input type="hidden" id="latitude" name="latitude">
+             <input type="hidden" id="longitude" name="longitude">
+          </div>
+
+          <button type="submit" class="submit-btn" id="trigger-btn">
+            <span class="btn-content">
+              <i data-lucide="triangle-alert"></i>
+              <span>TRIGGER ALERT</span>
+            </span>
+          </button>
+        </form>
+
+        <div id="success-screen" class="success-screen hidden">
+          <div class="success-icon-wrapper pulse-animation">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+          <h2>Alert Triggered</h2>
+          <p class="status-message">Priority Level: <strong id="priority-display">-</strong></p>
+          
+          <div id="dynamic-instructions" style="background: var(--bg-main); padding: 1.5rem; border-radius: 12px; margin: 1rem 0; text-align: left; border: 1px solid var(--border-color);">
+             <!-- Will be populated via JS -->
+          </div>
+
+          <p class="info-text">Help is on the way. Please stay calm and follow the instructions above.</p>
+          <button id="reset-btn" class="secondary-btn">
+            <i data-lucide="rotate-ccw"></i>
+            Report Another Incident
+          </button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <a href="/login.html" class="admin-link">
+          <i data-lucide="lock"></i>
+          Staff Login
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

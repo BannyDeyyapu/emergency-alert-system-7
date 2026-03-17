@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Emergency Alert System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="/src/admin.js"></script>
+    <script type="module" src="/src/admin.js"></script>
+  </head>
+  <body>
+    <header class="dashboard-header" style="background: var(--bg-card); position: sticky; top: 0; z-index: 10;">
+      <div class="logo-area" style="display: flex; align-items: center; gap: 1rem;">
+        <div class="logo-wrapper" style="width: 40px; height: 40px; border-radius: 10px;">
+          <i data-lucide="shield-alert" class="logo-icon" style="width: 20px; height: 20px;"></i>
+        </div>
+        <h2 style="font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text-main);">Admin Dashboard</h2>
+      </div>
+      <a href="/" class="admin-link">
+        <i data-lucide="log-out"></i>
+        Logout / Guest View
+      </a>
+    </header>
+
+    <main class="dashboard-container" style="padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%;">
+      
+      <div class="dashboard-stats">
+        <div class="stat-box">
+          <span class="label">Total Incidents</span>
+          <span class="value" id="stat-total">0</span>
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+          <button id="export-csv-btn" class="btn secondary-btn">
+            <i data-lucide="download" style="width: 16px; height: 16px;"></i> Export Log
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filter-status">
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending Only</option>
+          <option value="in_progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
+        <select id="filter-priority">
+          <option value="all">All Priorities</option>
+          <option value="high">High Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+      </div>
+
+      <div id="alerts-grid" class="grid">
+        <p style="color: var(--text-muted); padding: 2rem;">Loading alerts...</p>
+      </div>
+    </main>
+  </body>
+</html>
